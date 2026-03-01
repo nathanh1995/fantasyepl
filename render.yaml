@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: fantasy-league-dashboard
+    env: node
+    plan: starter
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: VITE_LEAGUE_ID
+        value: 567521
+      - key: VITE_LEAGUE_NAME
+        value: Fantasy Fondlers League II
+      - key: VITE_SEASON_LABEL
+        value: Fantasy Premier League
+      - key: VITE_HIGHLIGHT_MANAGER
+        value: Highest GW Score This Season
