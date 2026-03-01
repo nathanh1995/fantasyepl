@@ -674,8 +674,16 @@ function rankBadgeClass(rank: number) {
     return 'rank-first'
   }
 
-  if (rank >= 2 && rank <= 4) {
-    return 'rank-paid'
+  if (rank === 2) {
+    return 'rank-second'
+  }
+
+  if (rank === 3) {
+    return 'rank-third'
+  }
+
+  if (rank === 4) {
+    return 'rank-fourth'
   }
 
   return 'rank-standard'
@@ -684,39 +692,55 @@ function rankBadgeClass(rank: number) {
 function renderPrizeIcon(prize: Prize) {
   const icons: Record<Prize['accent'], string> = {
     gold: `
-      <svg viewBox="0 0 64 64" class="prize-icon" aria-hidden="true">
-        <path d="M20 10h24v8c0 8-5 14-12 16-7-2-12-8-12-16z" />
-        <path d="M24 38h16v6H24z" />
-        <path d="M20 46h24v8H20z" />
-        <path d="M16 16H8c0 8 4 12 12 12M48 16h8c0 8-4 12-12 12" />
+      <svg viewBox="0 0 80 80" class="prize-icon medal-icon" aria-hidden="true">
+        <path class="ribbon" d="M18 10h16l8 16H26zM46 10h16L54 26H38z" />
+        <rect class="clasp" x="30" y="25" width="20" height="8" rx="2" />
+        <circle class="ring" cx="40" cy="52" r="18" />
+        <circle class="ring inner" cx="40" cy="52" r="10" />
+        <path class="star" d="M40 41l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" />
       </svg>
     `,
     silver: `
-      <svg viewBox="0 0 64 64" class="prize-icon" aria-hidden="true">
-        <circle cx="32" cy="24" r="14" />
-        <path d="M24 38l-6 16 14-8 14 8-6-16" />
+      <svg viewBox="0 0 80 80" class="prize-icon medal-icon" aria-hidden="true">
+        <path class="ribbon" d="M18 10h16l8 16H26zM46 10h16L54 26H38z" />
+        <rect class="clasp" x="30" y="25" width="20" height="8" rx="2" />
+        <circle class="ring" cx="40" cy="52" r="18" />
+        <circle class="ring inner" cx="40" cy="52" r="10" />
+        <path class="star" d="M40 41l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" />
       </svg>
     `,
     bronze: `
-      <svg viewBox="0 0 64 64" class="prize-icon" aria-hidden="true">
-        <circle cx="32" cy="24" r="13" />
-        <path d="M26 19l6 4 6-4-2 7 6 4h-8l-2 7-2-7h-8l6-4z" />
+      <svg viewBox="0 0 80 80" class="prize-icon medal-icon" aria-hidden="true">
+        <path class="ribbon" d="M18 10h16l8 16H26zM46 10h16L54 26H38z" />
+        <rect class="clasp" x="30" y="25" width="20" height="8" rx="2" />
+        <circle class="ring" cx="40" cy="52" r="18" />
+        <circle class="ring inner" cx="40" cy="52" r="10" />
+        <path class="star" d="M40 41l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" />
       </svg>
     `,
     emerald: `
-      <svg viewBox="0 0 64 64" class="prize-icon" aria-hidden="true">
-        <path d="M22 10h20l10 12-20 32L12 22z" />
+      <svg viewBox="0 0 96 80" class="prize-icon cup-icon" aria-hidden="true">
+        <path class="laurel" d="M18 54c-8-6-12-14-12-24M26 58c-10-6-16-16-16-28M78 54c8-6 12-14 12-24M70 58c10-6 16-16 16-28" />
+        <path class="laurel" d="M20 58c-8-1-14-4-18-10M76 58c8-1 14-4 18-10" />
+        <path class="cup" d="M33 16h30v8c0 10-7 18-15 20-8-2-15-10-15-20z" />
+        <path class="cup" d="M33 24H22c0 8 5 14 13 14M63 24h11c0 8-5 14-13 14" />
+        <path class="cup" d="M43 44h10v9H43zM36 53h24v8H36z" />
+        <path class="star" d="M48 60l3 6 7 1-5 4 1 7-6-4-6 4 1-7-5-4 7-1z" />
       </svg>
     `,
     violet: `
-      <svg viewBox="0 0 64 64" class="prize-icon" aria-hidden="true">
-        <path d="M32 10l6 12 14 2-10 10 2 14-12-6-12 6 2-14-10-10 14-2z" />
+      <svg viewBox="0 0 80 80" class="prize-icon ribbon-icon" aria-hidden="true">
+        <circle class="ring" cx="40" cy="24" r="18" />
+        <path class="star" d="M40 13l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" />
+        <path class="tail" d="M29 40h10v22l-10-7zM41 40h10v15l-10 7z" />
       </svg>
     `,
     rose: `
-      <svg viewBox="0 0 64 64" class="prize-icon" aria-hidden="true">
-        <circle cx="32" cy="32" r="10" />
-        <path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M49 15l-6 6M21 43l-6 6" />
+      <svg viewBox="0 0 80 80" class="prize-icon target-icon" aria-hidden="true">
+        <circle class="outer" cx="40" cy="40" r="22" />
+        <circle class="mid" cx="40" cy="40" r="12" />
+        <circle class="inner" cx="40" cy="40" r="4" />
+        <path class="crosshair" d="M40 6v12M40 62v12M6 40h12M62 40h12" />
       </svg>
     `,
   }

@@ -460,6 +460,24 @@ tbody td {
   box-shadow: 0 0 16px rgba(115, 239, 255, 0.18);
 }
 
+.rank-second {
+  color: #1f2937;
+  background: linear-gradient(135deg, #f2f7ff, #b8c7df);
+  box-shadow: 0 0 18px rgba(216, 231, 255, 0.28);
+}
+
+.rank-third {
+  color: #341407;
+  background: linear-gradient(135deg, #ffc08a, #cf7b41);
+  box-shadow: 0 0 18px rgba(255, 176, 108, 0.24);
+}
+
+.rank-fourth {
+  color: #f8ffff;
+  background: linear-gradient(135deg, rgba(115, 239, 255, 0.3), rgba(195, 101, 255, 0.34));
+  box-shadow: 0 0 16px rgba(115, 239, 255, 0.18);
+}
+
 .rank-standard {
   color: #fff;
 }
@@ -788,13 +806,86 @@ tbody td {
 }
 
 .prize-icon {
-  width: 30px;
-  height: 30px;
+  width: 40px;
+  height: 40px;
   fill: none;
   stroke: currentColor;
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.medal-icon .ribbon,
+.medal-icon .clasp,
+.medal-icon .ring,
+.medal-icon .star,
+.ribbon-icon .ring,
+.ribbon-icon .tail,
+.ribbon-icon .star,
+.target-icon .outer,
+.target-icon .mid,
+.target-icon .inner,
+.target-icon .crosshair,
+.cup-icon .cup,
+.cup-icon .laurel,
+.cup-icon .star {
+  fill: none;
+  stroke: currentColor;
+}
+
+.prize-card.gold .medal-icon .ribbon,
+.prize-card.silver .medal-icon .ribbon,
+.prize-card.bronze .medal-icon .ribbon {
+  stroke: #ff77ef;
+}
+
+.prize-card.gold .medal-icon .clasp,
+.prize-card.silver .medal-icon .clasp,
+.prize-card.bronze .medal-icon .clasp {
+  stroke: #59f0ff;
+}
+
+.prize-card.gold .medal-icon .ring,
+.prize-card.gold .medal-icon .star {
+  stroke: #ffca58;
+}
+
+.prize-card.silver .medal-icon .ring,
+.prize-card.silver .medal-icon .star {
+  stroke: #d8e7ff;
+}
+
+.prize-card.bronze .medal-icon .ring,
+.prize-card.bronze .medal-icon .star {
+  stroke: #ffb06c;
+}
+
+.prize-card.violet .ribbon-icon .ring,
+.prize-card.violet .ribbon-icon .tail,
+.prize-card.violet .ribbon-icon .star {
+  stroke: #b7ff7d;
+}
+
+.prize-card.rose .target-icon .outer {
+  stroke: #ff8ef2;
+}
+
+.prize-card.rose .target-icon .mid,
+.prize-card.rose .target-icon .crosshair {
+  stroke: #ff7aef;
+}
+
+.prize-card.rose .target-icon .inner {
+  stroke: #ffca58;
+}
+
+.prize-card.emerald .cup-icon .cup,
+.prize-card.emerald .cup-icon .star {
+  stroke: #ffb02a;
+}
+
+.prize-card.emerald .cup-icon .laurel {
+  stroke: #ff7aef;
 }
 
 .prize-card strong {
