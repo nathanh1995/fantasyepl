@@ -133,7 +133,19 @@ async function fetchAllStandings(leagueId) {
     page += 1
   }
 
-  return { updatedAt, results, league }
+  const enrichedResults = await mapInBatches(results, 6, async (standing) => {
+    const history = await fetchJson(
+      `https://fantasy.premierleague.com/api/entry/${standing.entry}/history/`,
+    )
+    const latestWeek = history.current.at(-1) ?? null
+
+    return {
+      ...standing,
+      overall_rank: latestWeek?.overall_rank ?? null,
+    }
+  })
+
+  return { updatedAt, results: enrichedResults, league }
 }
 
 async function getCupData(standings, currentEventId) {

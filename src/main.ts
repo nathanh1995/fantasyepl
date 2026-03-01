@@ -4,6 +4,7 @@ type LeagueStanding = {
   entry: number
   rank: number
   last_rank: number
+  overall_rank: number | null
   total: number
   event_total: number
   player_name: string
@@ -388,19 +389,22 @@ function renderStandingsTable(rows: LeagueStanding[]) {
             <th>Manager</th>
             <th>GW</th>
             <th>Total</th>
-            <th>Move</th>
+            <th>Overall Rank</th>
+            <th>League Move</th>
           </tr>
         </thead>
         <tbody>
           ${rows
             .map((row) => {
               const movement = row.last_rank - row.rank
-              const movementLabel =
-                movement > 0 ? `+${movement}` : movement < 0 ? `-${Math.abs(movement)}` : '0'
+              const movementLabel = formatLeagueMovement(movement)
+              const rowClass = leaderboardRowClass(row.rank)
 
               return `
-                <tr>
-                  <td class="rank-cell">${row.rank}</td>
+                <tr class="${rowClass}">
+                  <td class="rank-cell">
+                    <span class="rank-badge ${rankBadgeClass(row.rank)}">${row.rank}</span>
+                  </td>
                   <td>
                     <div class="team-cell">
                       ${
@@ -414,7 +418,8 @@ function renderStandingsTable(rows: LeagueStanding[]) {
                   <td>${escapeHtml(row.player_name)}</td>
                   <td>${row.event_total}</td>
                   <td>${row.total}</td>
-                  <td class="${movementClassName(movement)}">${movementLabel}</td>
+                  <td>${row.overall_rank ? formatCompactNumber(row.overall_rank) : '-'}</td>
+                  <td class="${movementClassName(movement)} movement-cell">${movementLabel}</td>
                 </tr>
               `
             })
@@ -619,6 +624,9 @@ function renderCupMatch(match: CupMatch) {
 function renderPrizeCard(prize: Prize) {
   return `
     <article class="prize-card ${prize.accent}">
+      <div class="prize-icon-wrap">
+        ${renderPrizeIcon(prize)}
+      </div>
       <p>${escapeHtml(prize.label)}</p>
       <strong>${escapeHtml(prize.amount)}</strong>
     </article>
@@ -635,6 +643,85 @@ function movementClassName(movement: number) {
   }
 
   return 'movement-flat'
+}
+
+function formatLeagueMovement(movement: number) {
+  if (movement > 0) {
+    return `▲ ${movement}`
+  }
+
+  if (movement < 0) {
+    return `▼ ${Math.abs(movement)}`
+  }
+
+  return '• 0'
+}
+
+function leaderboardRowClass(rank: number) {
+  if (rank === 1) {
+    return 'leaderboard-first'
+  }
+
+  if (rank >= 2 && rank <= 4) {
+    return 'leaderboard-paid'
+  }
+
+  return ''
+}
+
+function rankBadgeClass(rank: number) {
+  if (rank === 1) {
+    return 'rank-first'
+  }
+
+  if (rank >= 2 && rank <= 4) {
+    return 'rank-paid'
+  }
+
+  return 'rank-standard'
+}
+
+function renderPrizeIcon(prize: Prize) {
+  const icons: Record<Prize['accent'], string> = {
+    gold: `
+      <svg viewBox="0 0 64 64" class="prize-icon" aria-hidden="true">
+        <path d="M20 10h24v8c0 8-5 14-12 16-7-2-12-8-12-16z" />
+        <path d="M24 38h16v6H24z" />
+        <path d="M20 46h24v8H20z" />
+        <path d="M16 16H8c0 8 4 12 12 12M48 16h8c0 8-4 12-12 12" />
+      </svg>
+    `,
+    silver: `
+      <svg viewBox="0 0 64 64" class="prize-icon" aria-hidden="true">
+        <circle cx="32" cy="24" r="14" />
+        <path d="M24 38l-6 16 14-8 14 8-6-16" />
+      </svg>
+    `,
+    bronze: `
+      <svg viewBox="0 0 64 64" class="prize-icon" aria-hidden="true">
+        <circle cx="32" cy="24" r="13" />
+        <path d="M26 19l6 4 6-4-2 7 6 4h-8l-2 7-2-7h-8l6-4z" />
+      </svg>
+    `,
+    emerald: `
+      <svg viewBox="0 0 64 64" class="prize-icon" aria-hidden="true">
+        <path d="M22 10h20l10 12-20 32L12 22z" />
+      </svg>
+    `,
+    violet: `
+      <svg viewBox="0 0 64 64" class="prize-icon" aria-hidden="true">
+        <path d="M32 10l6 12 14 2-10 10 2 14-12-6-12 6 2-14-10-10 14-2z" />
+      </svg>
+    `,
+    rose: `
+      <svg viewBox="0 0 64 64" class="prize-icon" aria-hidden="true">
+        <circle cx="32" cy="32" r="10" />
+        <path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M49 15l-6 6M21 43l-6 6" />
+      </svg>
+    `,
+  }
+
+  return icons[prize.accent]
 }
 
 function formatNullablePoints(value: number | null) {
